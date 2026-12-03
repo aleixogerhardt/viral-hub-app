@@ -1,21 +1,21 @@
 # Sincronização e configuração
 
-Este repositório é privado e funciona como uma cópia publicável do Viral Hub. Ele não contém chaves, banco, uploads, cookies, caminhos pessoais nem credenciais de demonstração. Cada pessoa configura o próprio ambiente.
+Este repositório é público e funciona como uma cópia publicável do Viral Hub. Ele não contém chaves, banco, uploads, cookies, caminhos pessoais nem credenciais de demonstração. Cada pessoa configura o próprio ambiente.
 
-> **Regra principal:** nunca envie `.env.local`, `.data/`, uploads, banco SQLite, cookies ou chaves para o Git. O `.gitignore` bloqueia esses itens, mas a responsabilidade final é de quem faz o commit.
+> **Regra principal:** nunca envie `.env.local`, `.data/`, uploads, banco SQLite, cookies ou chaves para o Git. O `.gitignore` bloqueia esses itens, mas a responsabilidade final é de quem faz o commit. Como o repositório é público, qualquer segredo commitado pode ser copiado por terceiros antes de ser removido.
 
 ---
 
-## Parte 1 — Para quem recebe acesso
+## Parte 1 — Para quem vai usar o projeto
 
-### 1. Aceite o convite
+### 1. Acesse o repositório
 
-Você receberá um convite do GitHub para o repositório privado. Aceite com a conta correta antes de tentar clonar.
+O código é público: qualquer pessoa pode ler e clonar. Para enviar commits, peça permissão de escrita ao mantenedor.
 
 ### 2. Clone o repositório
 
 ```powershell
-git clone https://github.com/SEU-USUARIO/viral-hub-app.git
+git clone https://github.com/aleixogerhardt/viral-hub-app.git
 Set-Location .\viral-hub-app
 ```
 
@@ -238,14 +238,12 @@ Depois rode a sincronização e confira o `git status`.
 
 ## Parte 3 — Colaboradores e segurança
 
-### Adicionar alguém
+### Adicionar alguém com permissão de escrita
 
 1. Abra o repositório no GitHub.
 2. Vá em **Settings → Collaborators and teams → Add people**.
 3. Informe o usuário do GitHub.
-4. Escolha a permissão:
-   - **Read:** apenas visualiza o código.
-   - **Write:** pode enviar commits e alterações.
+4. Escolha **Write**. A leitura já é pública; não é necessário adicionar alguém só para ler o código.
 5. Envie o convite.
 
 ### Remover alguém
@@ -259,8 +257,9 @@ Depois rode a sincronização e confira o `git status`.
 - Não compartilhe `META_APP_SECRET`, `APP_ENCRYPTION_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `CRON_SECRET` ou cookies.
 - Não cole chaves em issues, pull requests, prints, mensagens ou nomes de arquivo.
 - Se uma chave vazar, revogue e gere outra imediatamente no provedor correspondente. Remover o arquivo em um commit novo não apaga o histórico.
-- Para segredos que já entraram no histórico, use `git filter-repo` ou BFG e faça force push; em caso de dúvida, recrie o repositório privado sem o histórico comprometido.
+- Para segredos que já entraram no histórico, use `git filter-repo` ou BFG e faça force push; em caso de dúvida, recrie o repositório sem o histórico comprometido.
 - O modo DEMO nunca deve ser usado para simular métricas reais em produção.
+- O repositório público expõe o código e o histórico de commits, mas não deve expor dados de contas, métricas, banco ou arquivos enviados.
 
 ---
 
