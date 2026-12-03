@@ -5,6 +5,8 @@ Central de gerenciamento, agendamento e distribuição de Reels para múltiplas 
 O Viral Hub foi construído para operar com dados reais: contas conectadas por OAuth, vídeos enviados pelo usuário, publicações confirmadas pela Meta e métricas obtidas pela Graph API. Quando não há dados reais, a interface mostra estados vazios honestos — nunca métricas inventadas. O modo demonstração existe para explorar o produto sem credenciais da Meta e é identificado em toda a interface.
 
 > **Importante:** a publicação e as métricas usam exclusivamente a API oficial da Meta. A Biblioteca recebe apenas uploads enviados pelo usuário. Publicações reais exigem um app Meta aprovado, contas profissionais elegíveis e armazenamento público HTTPS.
+>
+> **Configuração e atualização:** consulte o [SYNC.md](SYNC.md) para o passo a passo de instalação em outra máquina, sincronização da versão publicada, colaboradores e segurança das chaves.
 
 ---
 
