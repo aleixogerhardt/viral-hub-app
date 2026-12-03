@@ -1,6 +1,6 @@
 # Sincronização e configuração
 
-Este repositório é público e funciona como uma cópia publicável do Viral Hub. Ele não contém chaves, banco, uploads, cookies, caminhos pessoais nem credenciais de demonstração. Cada pessoa configura o próprio ambiente.
+Este repositório é público e funciona como uma cópia publicável da Reeliza. Ele não contém chaves, banco, uploads, cookies, caminhos pessoais nem credenciais de demonstração. Cada pessoa configura o próprio ambiente.
 
 > **Regra principal:** nunca envie `.env.local`, `.data/`, uploads, banco SQLite, cookies ou chaves para o Git. O `.gitignore` bloqueia esses itens, mas a responsabilidade final é de quem faz o commit. Como o repositório é público, qualquer segredo commitado pode ser copiado por terceiros antes de ser removido.
 

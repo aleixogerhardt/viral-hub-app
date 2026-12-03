@@ -1,8 +1,12 @@
-# Viral Hub
+# Reeliza
 
 Central de gerenciamento, agendamento e distribuição de Reels para múltiplas contas profissionais do Instagram. A publicação e as métricas usam a **API oficial da Meta**; a Biblioteca recebe apenas uploads enviados pelo usuário.
 
-O Viral Hub foi construído para operar com dados reais: contas conectadas por OAuth, vídeos enviados pelo usuário, publicações confirmadas pela Meta e métricas obtidas pela Graph API. Quando não há dados reais, a interface mostra estados vazios honestos — nunca métricas inventadas. O modo demonstração existe para explorar o produto sem credenciais da Meta e é identificado em toda a interface.
+A Reeliza foi construída para operar com dados reais: contas conectadas por OAuth, vídeos enviados pelo usuário, publicações confirmadas pela Meta e métricas obtidas pela Graph API. Quando não há dados reais, a interface mostra estados vazios honestos — nunca métricas inventadas. O modo demonstração existe para explorar o produto sem credenciais da Meta e é identificado em toda a interface.
+
+## Aviso de independência
+
+> A Reeliza é um projeto independente e não é afiliada, associada, autorizada, endossada ou patrocinada pela Meta Platforms, Inc., Instagram ou Facebook. Instagram, Facebook, Meta e Reels são marcas de seus respectivos proprietários. O uso deste software não concede qualquer direito sobre essas marcas.
 
 > **Importante:** a publicação e as métricas usam exclusivamente a API oficial da Meta. A Biblioteca recebe apenas uploads enviados pelo usuário. Publicações reais exigem um app Meta aprovado, contas profissionais elegíveis e armazenamento público HTTPS.
 >
@@ -12,6 +16,7 @@ O Viral Hub foi construído para operar com dados reais: contas conectadas por O
 
 ## Índice
 
+- [Aviso de independência](#aviso-de-independência)
 - [O que está incluído](#o-que-está-incluído)
 - [Modo demonstração](#modo-demonstração)
 - [Stack](#stack)
@@ -26,12 +31,14 @@ O Viral Hub foi construído para operar com dados reais: contas conectadas por O
 - [Scripts](#scripts)
 - [API](#api)
 - [Segurança](#segurança)
+- [Conformidade](#conformidade)
 - [Testes e verificação](#testes-e-verificação)
 - [Banco, mídia e backup](#banco-mídia-e-backup)
 - [Deploy em produção](#deploy-em-produção)
 - [Solução de problemas](#solução-de-problemas)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Estrutura do projeto](#estrutura-do-projeto)
+- [Licença](#licença)
 - [Documentação oficial](#documentação-oficial)
 
 ---
@@ -342,6 +349,8 @@ As variáveis são lidas de `.env` e `.env.local` pelo Next.js e pelos scripts/w
 | `MAX_UPLOAD_MB` | Não | Limite de upload em MB. Padrão: `200`. |
 | `DEMO_EMAIL` / `DEMO_PASSWORD` | Não | Credenciais usadas pelo `seed:demo` e pelo `reset:demo`. |
 
+> **Identificadores legados:** nomes técnicos como `VIRAL_HUB_DATA_DIR`, `.data/viralhub.db` e `viralhub-media` são mantidos para compatibilidade com instalações já existentes. Eles não representam a marca pública do projeto.
+
 ### Fuso horário
 
 Todo o produto usa `America/Sao_Paulo`:
@@ -380,7 +389,7 @@ Para produção, prefira um diretório fora de pastas sincronizadas (OneDrive, D
    - `pages_read_engagement`
 6. Em desenvolvimento, somente administradores, desenvolvedores e testadores do app conseguem autorizar. Para outros usuários, a Meta exige **App Review** e, conforme o caso, verificação do negócio.
 
-Contas pessoais não podem publicar pela API oficial. O Viral Hub não contorna essa limitação.
+Contas pessoais não podem publicar pela API oficial. A Reeliza não contorna essa limitação.
 
 ### Configurando o app Meta
 
@@ -412,7 +421,7 @@ Contas pessoais não podem publicar pela API oficial. O Viral Hub não contorna 
      META_CONFIG_ID=seu_configuration_id
      ```
 
-   Com essa variável definida, o Viral Hub envia `config_id` no lugar de `scope`.
+   Com essa variável definida, a Reeliza envia `config_id` no lugar de `scope`.
 
 6. Preencha no `.env.local`:
 
@@ -449,7 +458,7 @@ Contas pessoais não podem publicar pela API oficial. O Viral Hub não contorna 
 
 ## Mídia pública para a Meta
 
-A Meta precisa baixar o vídeo por uma URL pública durante o processamento do Reels. O Viral Hub oferece dois caminhos.
+A Meta precisa baixar o vídeo por uma URL pública durante o processamento do Reels. A Reeliza oferece dois caminhos.
 
 ### Opção A — Supabase Storage (recomendado para produção)
 
@@ -646,6 +655,26 @@ A pré-checagem (`POST /api/publications/preflight`) retorna erros, avisos, limi
 
 ---
 
+## Conformidade
+
+A Reeliza foi projetada para operar com a API oficial da Meta. Ao instalar ou usar o projeto, você é responsável por:
+
+- criar o próprio app Meta e concluir o app review e as verificações exigidas pela Meta;
+- cumprir os [Termos da Plataforma Meta](https://developers.facebook.com/terms/), as políticas de desenvolvedor, as regras de conteúdo e os limites de taxa;
+- usar apenas contas profissionais elegíveis e conteúdos sobre os quais você tenha direitos;
+- não usar o software para spam, automação não autorizada, conteúdo enganoso, assédio, violação de direitos autorais ou qualquer prática proibida;
+- proteger credenciais, tokens, banco, uploads e dados pessoais, observando a LGPD e a legislação aplicável;
+- verificar as licenças de dependências e serviços de terceiros usados na sua instalação;
+- verificar a disponibilidade do nome, marca e domínio antes de qualquer uso comercial.
+
+O projeto não inclui scraping, automação de navegador, cookies de sessão, `yt-dlp` ou importadores de terceiros. Publicação e métricas passam exclusivamente pela API oficial da Meta.
+
+Os dados de contas, tokens, banco e arquivos enviados ficam no ambiente de quem instala. O mantenedor do repositório não recebe esses dados. O projeto não garante aprovação de app, disponibilidade da API, alcance ou resultados.
+
+> Este é um projeto independente. Consulte o [Aviso de independência](#aviso-de-independência) e a [Licença](#licença).
+
+---
+
 ## Testes e verificação
 
 ```powershell
@@ -705,7 +734,7 @@ Remove somente os registros DEMO do usuário demo. Para apagar tudo, pare os pro
 
 ### Opção recomendada: VPS com disco persistente
 
-O Viral Hub foi desenhado para um processo Node persistente + SQLite local. Uma VPS (Linux ou Windows) com volume persistente é o caminho mais simples e confiável.
+A Reeliza foi desenhada para um processo Node persistente + SQLite local. Uma VPS (Linux ou Windows) com volume persistente é o caminho mais simples e confiável.
 
 1. Instale Node.js 22 e npm.
 2. Clone/copie o projeto para um diretório **fora de pastas sincronizadas**.
@@ -739,8 +768,8 @@ O Viral Hub foi desenhado para um processo Node persistente + SQLite local. Uma 
 Exemplo com PM2:
 
 ```bash
-pm2 start npm --name viralhub-app -- start
-pm2 start npm --name viralhub-worker -- run worker
+pm2 start npm --name reeliza-app -- start
+pm2 start npm --name reeliza-worker -- run worker
 pm2 save
 pm2 startup
 ```
@@ -817,7 +846,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ### OAuth: “Invalid Scopes: instagram_basic…”
 
-Essa mensagem aparece no diálogo do Facebook antes do callback e indica que o **app Meta** não reconhece as permissões do Instagram solicitadas. Não é um bug do Viral Hub.
+Essa mensagem aparece no diálogo do Facebook antes do callback e indica que o **app Meta** não reconhece as permissões do Instagram solicitadas. Não é um bug da Reeliza.
 
 1. Abra o app em [developers.facebook.com/apps](https://developers.facebook.com/apps) e confira o tipo: precisa ser **Business**.
 2. Em **Casos de uso**, abra **Gerenciar mensagens e conteúdo no Instagram → Personalizar**. Se esse caso de uso não existir, clique em **Adicionar casos de uso**, selecione **Gerenciar mensagens e conteúdo no Instagram** e adicione.
@@ -876,7 +905,7 @@ Significa que a Meta não deu uma resposta definitiva após a chamada de publica
 
 Esse erro aparece quando o vídeo não atende aos requisitos de Reels da Meta — normalmente resolução/aspecto fora de 9:16 (por exemplo, 480×854, 720×720 ou 716×672) ou codec/áudio incompatível.
 
-O Viral Hub agora converte automaticamente o vídeo para **1080×1920, H.264 + AAC, 30 fps e faststart** antes de criar o contêiner. Vídeos que não são 9:16 recebem padding preto para preservar o enquadramento original. A fila também passou a enviar **uma publicação por conta por vez**, evitando que dois Reels da mesma conta sejam baixados/processados simultaneamente pela Meta. Se o erro persistir:
+A Reeliza agora converte automaticamente o vídeo para **1080×1920, H.264 + AAC, 30 fps e faststart** antes de criar o contêiner. Vídeos que não são 9:16 recebem padding preto para preservar o enquadramento original. A fila também passou a enviar **uma publicação por conta por vez**, evitando que dois Reels da mesma conta sejam baixados/processados simultaneamente pela Meta. Se o erro persistir:
 
 - Confirme que o vídeo tem entre 3 segundos e 15 minutos.
 - Se o vídeo já estiver publicado ou em processamento, a conversão não altera o Reel existente; use **Tentar novamente** somente depois de revisar o histórico.
@@ -920,7 +949,6 @@ Atualize `APP_URL` e a redirect URI da Meta se mudar a porta em um fluxo OAuth.
 - **IA externa é opcional.** Sem chave, as sugestões são geradas por modelos locais e rotuladas como tal.
 - **Sem aplicativo mobile nativo.** A interface é responsiva e mobile-first.
 - **Publicação e métricas não usam scraping nem automação de navegador.** Toda publicação e coleta de métricas passa exclusivamente pela API oficial da Meta.
-- **Sem licença de distribuição definida.** Defina uma licença antes de publicar o código.
 
 ---
 
@@ -964,8 +992,19 @@ Atualize `APP_URL` e a redirect URI da Meta se mudar a porta em um fluxo OAuth.
 ├── tests/                         # Testes com node:test
 ├── .data/                         # Banco e mídia (ignorado pelo git)
 ├── .env.example
+├── LICENSE
 └── README.md
 ```
+
+---
+
+## Licença
+
+Distribuído sob a **licença MIT**. Consulte [LICENSE](LICENSE) para o texto completo.
+
+Copyright (c) 2026 Reeliza contributors.
+
+O software é fornecido **“como está”**, sem garantias expressas ou implícitas, incluindo garantias de comercialização, adequação a um propósito específico e não violação. A licença MIT inclui isenção de responsabilidade, mas não substitui a análise jurídica de contratos, obrigações regulatórias ou uso comercial.
 
 ---
 

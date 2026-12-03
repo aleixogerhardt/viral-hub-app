@@ -52,7 +52,7 @@ $excludeDirs = @("node_modules", ".next", ".data", ".git", ".vercel", ".turbo", 
 # Arquivos que nunca devem ser copiados ou que precisam manter a versao sanitizada.
 $excludeFiles = @(
   ".env", ".env.*", "*.log", "tsconfig.tsbuildinfo", "next-env.d.ts",
-  "README.md", ".gitignore", ".env.example",
+  "README.md", "LICENSE", ".gitignore", ".env.example",
   "seed-demo.ts", "reset-demo.ts",
   "sync-public.ps1", "SYNC.md",
   "probe-*.json", "profile-*-debug*.json", "*.cpuprofile",
@@ -65,7 +65,7 @@ $roboArgs = @($Source, $Destination, "/E", "/XD") + $excludeDirs + @("/XF") + $e
 $roboCode = $LASTEXITCODE
 if ($roboCode -ge 8) { Fail "Robocopy falhou com codigo $roboCode." }
 
-Write-Host "Arquivos protegidos: README.md, .env.example, .gitignore, seed-demo.ts, reset-demo.ts, sync-public.ps1, SYNC.md"
+Write-Host "Arquivos protegidos: README.md, LICENSE, .env.example, .gitignore, seed-demo.ts, reset-demo.ts, sync-public.ps1, SYNC.md"
 Write-Host ""
 
 # --- Verificacao de segredos -------------------------------------------------

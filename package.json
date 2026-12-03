@@ -2,6 +2,7 @@
   "name": "viral-hub",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Central de gerenciamento, agendamento e distribuicao de videos para multiplas contas do Instagram.",
   "scripts": {
     "dev": "next dev --turbopack",
